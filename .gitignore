@@ -13,12 +13,6 @@ dist/
 build/
 .pytest_cache/
 
-# Model weights (keep optional or track via Git LFS if pushing model files)
-backend/models/*.h5
-backend/models/*.keras
-model_training/*.h5
-model_training/*.keras
-
 # Temporary uploads & logs
 backend/temp/
 uploads/
