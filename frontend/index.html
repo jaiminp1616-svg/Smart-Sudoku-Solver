@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURAL SUDOKU // AI Vision Solver</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <main class="container">
+        <header class="header">
+            <div class="badge">AI VISION + CNN ENGINE v2.6</div>
+            <h1>NEURAL <span>SUDOKU</span></h1>
+            <p>Upload any Sudoku image. Computer Vision extracts the matrix, CNN decodes the digits, and Backtracking computes the solution in milliseconds.</p>
+        </header>
+
+        <section class="workspace">
+            <!-- Left Panel: Image Upload -->
+            <div class="card upload-card">
+                <h2>01 // OPTICAL INPUT</h2>
+                <div class="drop-zone" id="dropZone">
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <div class="drop-content" id="dropContent">
+                        <div class="scanner-icon">⬡</div>
+                        <p>Drag & Drop Sudoku Image</p>
+                        <span>or click to browse (PNG, JPG, WEBP)</span>
+                    </div>
+                    <img id="previewImg" class="preview-img hidden" alt="Sudoku Preview">
+                </div>
+
+                <div class="controls">
+                    <button id="solveBtn" class="btn btn-primary" disabled>
+                        <span class="btn-text">EXTRACT & SOLVE</span>
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary">RESET</button>
+                </div>
+
+                <div id="statusBox" class="status-box hidden"></div>
+            </div>
+
+            <!-- Right Panel: Interactive Futuristic 9x9 Matrix -->
+            <div class="card grid-card">
+                <div class="grid-header">
+                    <h2>02 // NEURAL MATRIX</h2>
+                    <div class="legend">
+                        <span class="dot detected"></span> Detected
+                        <span class="dot solved"></span> AI Solved
+                    </div>
+                </div>
+
+                <div class="sudoku-board" id="sudokuBoard"></div>
+
+                <div class="grid-footer">
+                    <small>Tip: Click any cell to manually correct a misread digit, then re-solve.</small>
+                    <button id="reSolveBtn" class="btn btn-accent">RE-SOLVE MATRIX</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
